@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 26% 97%;
+    --foreground: 220 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+
+    --primary: 200 100% 45%;
+    --primary-foreground: 0 0% 100%;
+     
+    --primarywhite: 220 26% 97% ;
+    --primarywhite-glow: 220 26% 97%;
+
+    --logoprimarywhite: 0, 1%, 66%;
+    --logoprimarywhite-glow: 195 95% 41%;
+
+
+
+    --primary-glow: 195 100% 60%;
+    --secondary-glow: 280 80% 60%;
+
+    --secondary: 280 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --navy: 220 40% 35%;
+
+    --muted: 220 20% 90%;
+    --muted-foreground: 220 20% 40%;
+
+    --accent: 195 100% 50%;
+    --accent-foreground: 220 40% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 85%;
+    --input: 220 20% 90%;
+    --ring: 200 100% 45%;
+
+    --radius: 1rem;
+    
+    /* Custom design tokens */
+    --bold-gray: 0°, 1%, 61%;
+    --glass-bg: 0 0% 100% / 0.1;
+    --glass-border: 0 0% 100% / 0.2;
+    --shadow-glow: 0 20px 60px -10px;
+    --gradient-primary: linear-gradient(135deg, hsl(200 100% 45%), hsl(195 100% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(280 60% 50%), hsl(290 70% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 40% 10%), hsl(200 100% 20%), hsl(280 60% 30%));
+  }
+
+  .dark {
+    --background: 220 40% 8%;
+    --foreground: 220 20% 95%;
+    --navy: 220 40% 8%;
+
+    --card: 220 35% 12%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 220 35% 12%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 195 100% 60%;
+    --primary-foreground: 220 40% 8%;
+    
+    --primary-glow: 195 100% 70%;
+    --secondary-glow: 280 80% 70%;
+
+    --secondary: 280 70% 60%;
+    --secondary-foreground: 220 40% 8%;
+
+    --muted: 220 30% 18%;
+    --muted-foreground: 220 20% 60%;
+
+    --accent: 195 100% 55%;
+    --accent-foreground: 220 40% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 20% 95%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 18%;
+    --ring: 195 100% 60%;
+    
+    /* Custom design tokens for dark mode */
+    --glass-bg: 0 0% 100% / 0.05;
+    --glass-border: 0 0% 100% / 0.1;
+    --shadow-glow: 0 20px 60px -10px;
+    --gradient-primary: linear-gradient(135deg, hsl(200 100% 50%), hsl(195 100% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(280 70% 60%), hsl(290 80% 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 40% 5%), hsl(200 100% 15%), hsl(280 60% 25%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .textwhite-gradient {
+  background: linear-gradient(135deg, hsl(var(--primarywhite)), hsl(var(--primarywhite-glow)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+ }
+
+  .logotextwhite-gradient {
+  background: linear-gradient(135deg, hsl(var(--logoprimarywhite)), hsl(var(--logoprimarywhite-glow)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+ }
+ .themeicon{
+  color: linear-gradient(135deg, hsl(var(--logoprimarywhite)), hsl(var(--logoprimarywhite-glow)))
+ }
+  
+  .text-gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  
+  .glow-hover:hover {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5);
+  }
+}
